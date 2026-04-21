@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Docs - Google</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Default favicon (fake “Google Docs”) -->
+  <link id="favicon" rel="icon" type="image/png"
+        href="https://www.google.com/s2/favicons?sz=64&domain=docs.google.com" />
+
+  <style>
+    :root {
+      --bg: #050510;
+      --bg-alt: #0b0b1a;
+      --accent: #7b5cff;
+      --accent-soft: rgba(123, 92, 255, 0.2);
+      --accent-2: #3cff9b;
+      --text: #f5f5ff;
+      --muted: #9a9ab5;
+      --danger: #ff4b81;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --border-subtle: 1px solid rgba(255, 255, 255, 0.06);
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Inter", sans-serif;
+      background: radial-gradient(circle at top, #1a1030 0, #050510 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1200px;
+      background: linear-gradient(145deg, #070716, #050510 40%, #09091b 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 22px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(123, 92, 255, 0.18) 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(60, 255, 155, 0.16) 0, transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: conic-gradient(
+        from 210deg,
+        #7b5cff,
+        #3cff9b,
+        #7b5cff,
+        #ff4b81,
+        #7b5cff
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(123, 92, 255, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-logo::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 8px;
+      background: radial-gradient(circle at top, #1b1630 0, #050510 70%);
+    }
+
+    .brand-logo span {
+      position: relative;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #e9e7ff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at top left, rgba(123, 92, 255, 0.25), transparent 55%);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-key {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e5ff;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 5, 16, 0.8);
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 15, 35, 0.95);
+      border-color: rgba(123, 92, 255, 0.7);
+      box-shadow: 0 0 16px rgba(123, 92, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost span.icon {
+      font-size: 14px;
+    }
+
+    /* Search + filters row */
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 800px) {
+      .search-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .search-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      border: var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(123, 92, 255, 0.16), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(60, 255, 155, 0.12), transparent 55%),
+        linear-gradient(145deg, #050510, #070716);
+      padding: 10px 12px 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .search-input-wrap input::placeholder {
+      color: rgba(154, 154, 181, 0.8);
+    }
+
+    .search-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .search-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .search-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(154, 154, 181, 0.7);
+    }
+
+    .filters-box {
+      border-radius: var(--radius-lg);
+      border: var(--border-subtle);
+      background: linear-gradient(145deg, #050510, #070716);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filters-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filters-title {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filters-title-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px rgba(60, 255, 155, 0.7);
+    }
+
+    .filters-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: rgba(123, 92, 255, 0.9);
+      color: #e9e7ff;
+      transform: translateY(-1px);
+    }
+
+    /* Main layout: game list + viewer */
+    .main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .main-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .games-panel {
+      border-radius: var(--radius-lg);
+      border: var(--border-subtle);
+      background: linear-gradient(160deg, #050510, #070716);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 260px;
+      max-height: 460px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #e5e5ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title-count {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .panel-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(123, 92, 255, 0.18);
+      border: 1px solid rgba(123, 92, 255, 0.7);
+      color: #e9e7ff;
+    }
+
+    .games-list {
+      margin-top: 4px;
+      padding-right: 4px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .games-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .games-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .games-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+    }
+
+    .game-card {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: radial-gradient(circle at top left, rgba(123, 92, 255, 0.12), transparent 55%),
+        linear-gradient(145deg, #050510, #070716);
+      padding: 8px 9px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .game-card:hover {
+      border-color: rgba(123, 92, 255, 0.9);
+      box-shadow: 0 0 18px rgba(123, 92, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .game-card.active {
+      border-color: rgba(60, 255, 155, 0.9);
+      box-shadow: 0 0 18px rgba(60, 255, 155, 0.4);
+    }
+
+    .game-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, #2b2348, #0b0b1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .game-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .game-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #f5f5ff;
+    }
+
+    .game-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .game-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 10px;
+    }
+
+    .game-pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(60, 255, 155, 0.12);
+      border: 1px solid rgba(60, 255, 155, 0.7);
+      color: #d8ffe9;
+    }
+
+    .game-launch {
+      font-size: 11px;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .game-launch span.icon {
+      font-size: 13px;
+    }
+
+    .empty-state {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 4px 4px;
+    }
+
+    /* Viewer panel */
+    .viewer-panel {
+      border-radius: var(--radius-lg);
+      border: var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(123, 92, 255, 0.16), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(60, 255, 155, 0.16), transparent 55%),
+        linear-gradient(145deg, #050510, #070716);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 260px;
+    }
+
+    .viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .viewer-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .viewer-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #f5f5ff;
+    }
+
+    .viewer-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(5, 5, 16, 0.7);
+      color: var(--text);
+      font-size: 11px;
+      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 15, 35, 0.95);
+      border-color: rgba(60, 255, 155, 0.9);
+      box-shadow: 0 0 16px rgba(60, 255, 155, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .viewer-body {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top, #15152a, #050510);
+      padding: 8px;
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .viewer-frame-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050510;
+      flex: 1;
+      min-height: 180px;
+    }
+
+    .viewer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #050510;
+    }
+
+    .viewer-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .viewer-placeholder-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top, #2b2348, #0b0b1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #e5e5ff;
+      box-shadow: 0 0 18px rgba(123, 92, 255, 0.6);
+    }
+
+    .viewer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .viewer-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(123, 92, 255, 0.8);
+    }
+
+    .viewer-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-hotkey {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10px;
+      color: #e5e5ff;
+    }
+
+    /* Bottom meta bar */
+    .bottom-meta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .bottom-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px rgba(60, 255, 155, 0.9);
+    }
+
+    .bottom-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 16px 14px 16px;
+        border-radius: 22px;
+      }
+      .brand-title {
+        font-size: 15px;
+      }
+      .main-layout {
+        gap: 12px;
+      }
+      .games-panel,
+      .viewer-panel {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">
+          <span>GH</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">GhostHub Arcade</div>
+          <div class="brand-subtitle">Embedded games • Cloaked tab • GitHub Pages ready</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="pill">
+          <span class="pill-key">Ctrl + Alt + C</span>
+          <span>Toggle tab cloaker</span>
+        </div>
+        <button class="btn-ghost" id="panicBtn">
+          <span class="icon">⚠️</span>
+          <span>Panic: Open safe site</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search + filters -->
+    <div class="search-row">
+      <div class="search-box">
+        <div class="search-icon">🔍</div>
+        <div class="search-input-wrap">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search games by name, tag, or type..."
+            autocomplete="off"
+          />
+          <div class="search-hint">
+            Type to filter instantly • Press <strong>Enter</strong> to focus first result
+          </div>
+        </div>
+        <div class="search-meta">
+          <div class="search-meta-dot"></div>
+          <span id="searchCount">0 games</span>
+        </div>
+      </div>
+
+      <div class="filters-box">
+        <div class="filters-header">
+          <div class="filters-title">
+            <span class="filters-title-dot"></span>
+            <span>Quick filters</span>
+          </div>
+        </div>
+        <div class="filters-chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="arcade">Arcade</button>
+          <button class="chip" data-filter="puzzle">Puzzle</button>
+          <button class="chip" data-filter="retro">Retro</button>
+          <button class="chip" data-filter="skill">Skill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main layout -->
+    <div class="main-layout">
+      <!-- Games list -->
+      <div class="games-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Game library</span>
+            <span class="panel-title-count" id="panelCount">0 loaded</span>
+          </div>
+          <div class="panel-badge">HTML5 • iframe safe</div>
+        </div>
+        <div class="games-list" id="gamesList"></div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          No games match that search. Try clearing filters or using a shorter keyword.
+        </div>
+      </div>
+
+      <!-- Viewer -->
+      <div class="viewer-panel">
+        <div class="viewer-header">
+          <div class="viewer-title-wrap">
+            <div class="viewer-title" id="viewerTitle">No game selected</div>
+            <div class="viewer-subtitle" id="viewerSubtitle">
+              Choose a game from the left to load it in the embedded player.
+            </div>
+          </div>
+          <div class="viewer-actions">
+            <button class="btn-outline" id="openNewTabBtn" disabled>
+              <span class="icon">🡥</span>
+              <span>Open in new tab</span>
+            </button>
+            <button class="btn-outline" id="copyLinkBtn" disabled>
+              <span class="icon">🔗</span>
+              <span>Copy game link</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="viewer-body">
+          <div class="viewer-frame-wrap">
+            <iframe id="gameFrame" src="" allowfullscreen></iframe>
+            <div class="viewer-placeholder" id="viewerPlaceholder">
+              <div class="viewer-placeholder-icon">🎮</div>
+              <div>Pick something from the library to start playing.</div>
+              <div style="font-size:11px;">
+                Some games may block embedding—if the frame stays blank, use “Open in new tab”.
+              </div>
+            </div>
+          </div>
+          <div class="viewer-footer">
+            <div class="viewer-footer-left">
+              <div class="viewer-dot"></div>
+              <span id="viewerMeta">Idle • No game loaded</span>
+            </div>
+            <div class="viewer-footer-right">
+              <span class="viewer-hotkey">Ctrl + Alt + C — Toggle cloaker</span>
+              <span class="viewer-hotkey">Panic button — Safe site</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom meta -->
+    <div class="bottom-meta">
+      <div class="bottom-meta-left">
+        <div class="status-dot"></div>
+        <span>Static GitHub Pages build • No backend • Designed to look low‑key</span>
+      </div>
+      <div class="bottom-meta-right">
+        <div class="meta-pill">Tip: Rename repo to <strong>username.github.io</strong> for root domain</div>
+        <div class="meta-pill">Add more games in <strong>gamesData</strong> (JS)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -----------------------------
+    // GAME DATA
+    // -----------------------------
+    // Add / edit games here. Use URLs that allow embedding when possible.
+    const gamesData = [
+      {
+        id: "1",
+        title: "2048 Classic",
+        emoji: "🔢",
+        url: "https://play2048.co/",
+        tags: ["puzzle", "retro"],
+        type: "external",
+        description: "Slide tiles, merge numbers, reach 2048. Simple but dangerously addictive.",
+      },
+      {
+        id: "2",
+        title: "T-Rex Runner",
+        emoji: "🦖",
+        url: "https://chromedino.com/",
+        tags: ["arcade", "retro", "skill"],
+        type: "external",
+        description: "The classic offline Chrome dinosaur runner—jump, duck, survive.",
+      },
+      {
+        id: "3",
+        title: "Minesweeper",
+        emoji: "💣",
+        url: "https://minesweeperonline.com/",
+        tags: ["puzzle", "skill"],
+        type: "external",
+        description: "Logic-based classic. Clear the board without detonating a mine.",
+      },
+      {
+        id: "4",
+        title: "Snake Neon",
+        emoji: "🐍",
+        url: "https://playsnake.org/",
+        tags: ["arcade", "retro"],
+        type: "external",
+        description: "Old-school snake with a modern glow. Don’t eat yourself.",
+      },
+      {
+        id: "5",
+        title: "Tic Tac Toe",
+        emoji: "❌",
+        url: "https://playtictactoe.org/",
+        tags: ["puzzle"],
+        type: "external",
+        description: "Quick matches, simple rules. Outsmart the AI or a friend.",
+      },
+    ];
+
+    // -----------------------------
+    // DOM ELEMENTS
+    // -----------------------------
+    const gamesListEl = document.getElementById("gamesList");
+    const emptyStateEl = document.getElementById("emptyState");
+    const searchInputEl = document.getElementById("searchInput");
+    const searchCountEl = document.getElementById("searchCount");
+    const panelCountEl = document.getElementById("panelCount");
+    const chips = Array.from(document.querySelectorAll(".chip"));
+
+    const viewerTitleEl = document.getElementById("viewerTitle");
+    const viewerSubtitleEl = document.getElementById("viewerSubtitle");
+    const viewerMetaEl = document.getElementById("viewerMeta");
+    const viewerPlaceholderEl = document.getElementById("viewerPlaceholder");
+    const gameFrameEl = document.getElementById("gameFrame");
+    const openNewTabBtn = document.getElementById("openNewTabBtn");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const panicBtn = document.getElementById("panicBtn");
+
+    // Tab cloaker
+    const faviconEl = document.getElementById("favicon");
+    const originalTitle = document.title;
+    const originalFavicon = faviconEl ? faviconEl.href : "";
+    let cloaked = true; // start cloaked
+
+    const cloakedTitle = "Docs - Google";
+    const cloakedFavicon =
+      "https://www.google.com/s2/favicons?sz=64&domain=docs.google.com";
+
+    function applyCloakState() {
+      if (cloaked) {
+        document.title = cloakedTitle;
+        if (faviconEl) faviconEl.href = cloakedFavicon;
+      } else {
+        document.title = originalTitle;
+        if (faviconEl && originalFavicon) faviconEl.href = originalFavicon;
+      }
+    }
+
+    applyCloakState();
+
+    function toggleCloak() {
+      cloaked = !cloaked;
+      applyCloakState();
+    }
+
+    // Hotkey: Ctrl + Alt + C
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.altKey && (e.key === "c" || e.key === "C")) {
+        e.preventDefault();
+        toggleCloak();
+      }
+    });
+
+    // Panic button: open safe site in same tab
+    panicBtn.addEventListener("click", () => {
+      window.location.href = "https://classroom.google.com/";
+    });
+
+    // -----------------------------
+    // RENDER GAME LIST
+    // -----------------------------
+    let activeFilter = "all";
+    let activeGameId = null;
+
+    function renderGames() {
+      const query = searchInputEl.value.trim().toLowerCase();
+      let filtered = gamesData.filter((game) => {
+        const matchesFilter =
+          activeFilter === "all" || game.tags.includes(activeFilter);
+        if (!matchesFilter) return false;
+
+        if (!query) return true;
+
+        const haystack = (
+          game.title +
+          " " +
+          game.tags.join(" ") +
+          " " +
+          (game.description || "")
+        ).toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      gamesListEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyStateEl.style.display = "block";
+      } else {
+        emptyStateEl.style.display = "none";
+      }
+
+      filtered.forEach((game) => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.dataset.id = game.id;
+
+        if (game.id === activeGameId) {
+          card.classList.add("active");
+        }
+
+        card.innerHTML = `
+          <div class="game-thumb">${game.emoji || "🎮"}</div>
+          <div class="game-info">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta">
+              <span class="game-tag">${game.type === "external" ? "External" : "Embedded"}</span>
+              ${game.tags
+                .map((t) => `<span class="game-tag">${t}</span>`)
+                .join("")}
+            </div>
+          </div>
+          <div class="game-launch">
+            <span>Play</span>
+            <span class="icon">▶</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          loadGame(game.id);
+        });
+
+        gamesListEl.appendChild(card);
+      });
+
+      searchCountEl.textContent = `${filtered.length} game${
+        filtered.length === 1 ? "" : "s"
+      }`;
+      panelCountEl.textContent = `${gamesData.length} total`;
+    }
+
+    function loadGame(id) {
+      const game = gamesData.find((g) => g.id === id);
+      if (!game) return;
+
+      activeGameId = id;
+
+      // Update active card styling
+      Array.from(document.querySelectorAll(".game-card")).forEach((card) => {
+        if (card.dataset.id === id) {
+          card.classList.add("active");
+        } else {
+          card.classList.remove("active");
+        }
+      });
+
+      // Load into iframe
+      gameFrameEl.src = game.url;
+      viewerPlaceholderEl.style.display = "none";
+
+      viewerTitleEl.textContent = game.title;
+      viewerSubtitleEl.textContent = game.description || "Loaded game.";
+      viewerMetaEl.textContent = `Loaded • ${game.type === "external" ? "External site" : "Embedded"} • ${
+        game.tags.join(", ") || "No tags"
+      }`;
+
+      openNewTabBtn.disabled = false;
+      copyLinkBtn.disabled = false;
+
+      openNewTabBtn.onclick = () => {
+        window.open(game.url, "_blank");
+      };
+
+      copyLinkBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(game.url);
+          viewerMetaEl.textContent = `Link copied • ${game.url}`;
+          setTimeout(() => {
+            viewerMetaEl.textContent = `Loaded • ${
+              game.type === "external" ? "External site" : "Embedded"
+            } • ${game.tags.join(", ") || "No tags"}`;
+          }, 2000);
+        } catch (err) {
+          viewerMetaEl.textContent = "Clipboard blocked • Copy manually from new tab.";
+        }
+      };
+    }
+
+    // Search input events
+    searchInputEl.addEventListener("input", () => {
+      renderGames();
+    });
+
+    // Enter focuses first result
+    searchInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const firstCard = gamesListEl.querySelector(".game-card");
+        if (firstCard) {
+          const id = firstCard.dataset.id;
+          loadGame(id);
+          firstCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    });
+
+    // Filter chips
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter || "all";
+        renderGames();
+      });
+    });
+
+    // Initial render
+    renderGames();
+  </script>
+</body>
+</html>
